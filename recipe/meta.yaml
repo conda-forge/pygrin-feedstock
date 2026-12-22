@@ -1,13 +1,14 @@
 {% set name = "pygrin" %}
-{% set version = "0.6.1" %}
+{% set version = "0.7.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pygrin-{{ version }}.tar.gz
-  sha256: b2f4ed7b899cb204945fbbcd4f6d4b11e05d1266dbbc043474877be7f0728245
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pygrin-{{ version }}.tar.gz
+  sha256: 46a3e7541b6201ce29868d11cddfcc36a33b728565a9fc95105accfaba31f917
 
 build:
   noarch: python
@@ -18,7 +19,8 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools >=44
+    - setuptools >=77
+    - wheel
   run:
     - matplotlib-base
     - numpy
